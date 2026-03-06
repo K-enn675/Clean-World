@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Clean Word</title>
+    <style>
+        /* Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html { height: 100%; font-family: Arial, sans-serif; }
+
+        /* Fondo */
+        body {
+            background: url('forest-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        header .logo img {
+            width: 100px;
+        }
+        header nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+        }
+        header nav a.btn-login {
+            background-color: #39ff14;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-style: italic;
+            transition: 0.3s;
+        }
+        header nav a.btn-login:hover {
+            background-color: #28d100;
+        }
+
+        /* Contenedor central */
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding-top: 80px; /* espacio para el header */
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px 40px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .card img.logo-registro {
+            display: block;
+            margin: 0 auto 20px auto;
+            max-width: 140px;
+            height: auto;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .card .icono {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card form input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #bbb;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .card form button {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-radius: 15px;
+            background-color: #39ff14;
+            font-weight: bold;
+            font-style: italic;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .card form button:hover {
+            background-color: #28d100;
+        }
+
+        .card a {
+            display: block;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #0000ee;
+            text-decoration: none;
+        }
+        .card a:hover { text-decoration: underline; }
+
+        #mensaje {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="Clean Word Logo.jpg" alt="Clean Word Logo">
+    </div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="#">Sobre nosotros</a>
+        <a href="login.html" class="btn-login">Iniciar Sesión</a>
+    </nav>
+</header>
+
+<div class="contenedor">
+    <div class="card">
+        <img src="Clean Word Logo.jpg" alt="Clean Word Logo" class="logo-registro">
+        <h2>Te damos la bienvenida a <br> Clean Word</h2>
+        <div class="icono">👤</div>
+
+        <form id="registroForm">
+            <input type="text" id="usuario" placeholder="Nombre de usuario" required>
+            <input type="tel" id="telefono" placeholder="Teléfono (10 dígitos)" pattern="[0-9]{10}" required>
+            <input type="password" id="password" placeholder="Contraseña (mínimo 7 caracteres)" minlength="7" required>
+            <input type="password" id="confirmarPassword" placeholder="Confirma contraseña" required>
+            <button type="submit">Continuar</button>
+        </form>
+        <p id="mensaje"></p>
+        <a href="login.html">¿Ya tienes cuenta? Inicia sesión</a>
+    </div>
+</div>
+
+<script>
+document.getElementById("registroForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const nombre = document.getElementById("usuario").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const confirmar = document.getElementById("confirmarPassword").value.trim();
+    const mensaje = document.getElementById("mensaje");
+
+    if(password !== confirmar){
+        mensaje.textContent = "Las contraseñas no coinciden";
+        return;
+    }
+
+    const res = await fetch("http://localhost:3000/registro", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ nombre, telefono, contraseña: password })
+    });
+
+    const data = await res.text();
+
+    if(data.includes("registrado")){
+        window.location.href="login.html";
+    }else{
+        mensaje.textContent="Error al registrar";
+    }
+});
+</script>
+
+</body>
+</html>
